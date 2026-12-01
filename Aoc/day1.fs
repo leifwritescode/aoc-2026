@@ -22,10 +22,12 @@ let solvePart2 input =
     |> Seq.take 3
     |> Seq.fold (*) 1
 
-let input = withStopwatch "Day 1; Parse" parseInput "Data/input.day1.txt"
+let strFileName, strParse, strPart1, strPart2 = getStrings 1
 
-let partOneAns = withStopwatch "Day 1; Part 1" solvePart1 input
-printResult "Day 1; Part 1" partOneAns
+let input = withStopwatch strParse parseInput strFileName
 
-let partTwoAns = withStopwatch "Day 1; Part 2" solvePart2 input
-printResult "Day 1; Part 2" partTwoAns
+let partOneAns = withStopwatch strPart1 solvePart1 input
+printResult strPart1 partOneAns
+
+let partTwoAns = withStopwatch strPart2 solvePart2 input
+printResult strPart2 partTwoAns

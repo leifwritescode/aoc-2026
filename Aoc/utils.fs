@@ -11,3 +11,9 @@ let withStopwatch label f args =
 
 let printResult label result =
     printfn $"\u001b[1;31m[{label}]\u001b[0m \u001b[1;32m%i{result}\u001b[0m"
+
+let getStrings dayNum =
+    ($"Data/input.day{dayNum}.txt",
+     $"Day {dayNum}; Parse",
+     $"Day {dayNum}; Part 1",
+     $"Day {dayNum}; Part 2")
