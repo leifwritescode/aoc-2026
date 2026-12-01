@@ -2,6 +2,10 @@
 
 This year, I'm going to be solving the puzzles with F#.
 
+## Usage
+
+To run the project, execute `dotnet run <integer>` from the `Aoc` subdirectory, where `<integer>` is a whole number between 1 and 12 inclusive.
+
 ## Day 1: Dusty Shed
 
 The input is a list of integers, one per line. Read all lines, map to integers, and count by ID. For part 1, sort the resulting sequence of tuples descending; and part 2, sort ascending. Take the top 3 values and multiply for the solution in both cases.
