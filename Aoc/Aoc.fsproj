@@ -6,7 +6,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Include="day1.fsx"/>
+        <Compile Include="utils.fs" />
+        <Compile Include="day1.fs" />
     </ItemGroup>
 
     <ItemGroup>

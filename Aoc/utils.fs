@@ -1,0 +1,13 @@
+module aoc_utils
+
+open System.Diagnostics
+
+let withStopwatch label f args =
+    let sw = Stopwatch.StartNew()
+    let result = f args
+    sw.Stop()
+    printfn $"[{label}] elapsed: {sw.ElapsedMilliseconds}ms"
+    result
+
+let printResult label result =
+    printfn $"\u001b[1;31m[{label}]\u001b[0m \u001b[1;32m%i{result}\u001b[0m"
