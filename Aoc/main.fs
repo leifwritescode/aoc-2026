@@ -1,7 +1,51 @@
+let verses = [
+    "a partridge in a pear tree"
+    "two turtle doves"
+    "three french hens"
+    "four calling birds"
+    "five gold rings"
+    "six geese a laying"
+    "seven swans a swimming"
+    "eight maids a milking"
+    "nine ladies dancing"
+    "ten lords a leaping"
+    "eleven pipers piping"
+    "twelve drummers drumming"
+]
+
+let dates = [
+    "first"
+    "second"
+    "third"
+    "fourth"
+    "fifth"
+    "sixth"
+    "seventh"
+    "eighth"
+    "ninth"
+    "tenth"
+    "eleventh"
+    "twelfth"
+]
+
+let sing day =
+    let selected = verses[0..day-1]
+    let nth = dates[day-1]
+    let concatenated =
+        match selected with
+        | [] -> ""
+        | [last] -> last
+        | first :: rest ->
+            let allButLast = Seq.rev rest
+            let joined = String.concat ", " allButLast
+            joined + ", and " + first
+    printfn $"On the {nth} day of Christmas, my true love gave to me, {concatenated}."
+
 let choose day =
     match day with
     | 1 -> aoc_2026_day1.main
-    | _ -> printfn "Bit early for that..."
+    | n when n > 0 && n <= 12 -> sing day
+    | _  -> printfn "<integer> must be between 1 and 12 inclusive"
 
 [<EntryPoint>]
 let main argv =
