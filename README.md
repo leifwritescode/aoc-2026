@@ -20,7 +20,7 @@ The input is a list of integers, one per line. Read all lines, map to integers, 
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| 2ms | 12ms | 1ms |
+| 1ms | 6ms | <0ms |
 
 ## Day 2: ???
 
