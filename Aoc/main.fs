@@ -35,10 +35,7 @@ let sing day =
         match selected with
         | [] -> ""
         | [last] -> last
-        | first :: rest ->
-            let allButLast = Seq.rev rest
-            let joined = String.concat ", " allButLast
-            joined + ", and " + first
+        | first :: rest -> $"""{String.concat ", " (Seq.rev rest)}, and {first}"""
     printfn $"On the {nth} day of Christmas, my true love gave to me, {concatenated}."
 
 let choose day =
