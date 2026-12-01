@@ -25,7 +25,7 @@ let solvePart2 input =
 let input = withStopwatch "Day 1; Parse" parseInput "Data/input.day1.txt"
 
 let partOneAns = withStopwatch "Day 1; Part 1" solvePart1 input
-printResult "Day 1; Part1" partOneAns
+printResult "Day 1; Part 1" partOneAns
 
 let partTwoAns = withStopwatch "Day 1; Part 2" solvePart2 input
-printResult "Day 1; Part2" partTwoAns
+printResult "Day 1; Part 2" partTwoAns
