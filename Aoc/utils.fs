@@ -23,3 +23,5 @@ type Point2D<'T>(x: 'T, y: 'T) =
     member _.X = x
     member _.Y = y
     override _.ToString() = $"({x}, {y})"
+
+type IntPoint2D = Point2D<int>

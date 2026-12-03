@@ -52,13 +52,13 @@ For part 2, sort the instructions based on the maximum possible distance between
 
 | Part 1 | Part 2 |
 | --- | --- |
-| ??? | ??? |
+| 400 | ??? |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| ??? | ??? | ??? |
+| 10ms | 186ms | ??? |
 
 ## Day 4: ???
 
