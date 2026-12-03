@@ -1,7 +1,6 @@
 module aoc_2026_day3
 
 open System.IO
-open System.Linq
 open aoc_utils
 
 let private scanLine line y =
@@ -31,8 +30,8 @@ let private selectCandidateP2s (grid: Set<IntPoint2D>) (p1: IntPoint2D) filter=
     grid
     |> Seq.where (filter p1)
 
-let private countSquares (grid: Set<IntPoint2D>) (p1: IntPoint2D) (acquaintances: IntPoint2D seq)=
-    acquaintances
+let private countSquares (grid: Set<IntPoint2D>) (p1: IntPoint2D) (p2s: IntPoint2D seq) =
+    p2s
     |> Seq.where (testSquare grid p1)
     |> Seq.length
 
