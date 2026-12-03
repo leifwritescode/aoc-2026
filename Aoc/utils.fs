@@ -17,3 +17,6 @@ let getStrings dayNum =
      $"Day {dayNum}; Parse",
      $"Day {dayNum}; Part 1",
      $"Day {dayNum}; Part 2")
+
+[<Struct>]
+type Point2D<'T> = { x: 'T; y: 'T }
