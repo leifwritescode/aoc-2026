@@ -44,21 +44,34 @@ For part 2, sort the instructions based on the maximum possible distance between
 | --- | --- | --- |
 | 2ms | 3ms | 6ms |
 
-## Day 3: ???
+## Day 3: Foggy Forest
 
-???
+The input is a two-dimensional map consisting of the characters `.` (representing a blank space) and `#` (representing a tree). Parse the input by recording the positions of `#` as coordinates, where `(0, 0)` is the top-left extent of the map, positive `x` extends to the right, and positive `y` extends down. Our goal is to determine how many squares can be formed where there is a tree at each corner. Given two points in grid-space `p1` and `p2`, we can compute the remaining two corners of a square of arbitrary rotation as so:
+
+```
+v12 = p2 - p1
+v13 = (v12_y * -1, v12_x)
+p3 = p1 + v13
+p4 = p3 + v12
+```
+
+If `p3` and `p4` also exist in grid-space, we have found a square.
+
+For part 1, we determine the valid `p2` candidates for a given `p1` (such that `p1_x < p2_x` and `p1_y = p2_y`), apply the function given above, and return the count of any such squares discovered.
+
+For part 2, as part 1 except we constrain candidates of `p2` such that  `p1_x < p2.x` and `p1_y <= p2_y`.
 
 ### Answers
 
 | Part 1 | Part 2 |
 | --- | --- |
-| ??? | ??? |
+| 400 | 2228 |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| ??? | ??? | ??? |
+| 12ms | 183ms | 510ms |
 
 ## Day 4: ???
 
