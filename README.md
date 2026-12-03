@@ -44,7 +44,7 @@ For part 2, sort the instructions based on the maximum possible distance between
 | --- | --- | --- |
 | 2ms | 3ms | 6ms |
 
-## Day 3: ???
+## Day 3: Foggy Forest
 
 ???
 
