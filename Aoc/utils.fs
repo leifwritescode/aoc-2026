@@ -19,4 +19,7 @@ let getStrings dayNum =
      $"Day {dayNum}; Part 2")
 
 [<Struct>]
-type Point2D<'T> = { x: 'T; y: 'T }
+type Point2D<'T>(x: 'T, y: 'T) =
+    member _.X = x
+    member _.Y = y
+    override _.ToString() = $"({x}, {y})"
