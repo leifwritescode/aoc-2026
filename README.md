@@ -73,7 +73,7 @@ For part 2, as part 1 except we constrain candidates of `p2` such that  `p1_x < 
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| 12ms | 96ms | 169ms |
+| 8ms | 64ms | 110ms |
 
 ## Day 4: Perilous Pier
 
