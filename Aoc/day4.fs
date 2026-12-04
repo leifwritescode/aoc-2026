@@ -9,29 +9,31 @@ let private parseInput fileName =
     |> Seq.map _.Trim()
     |> Seq.map seq<char>
 
-let private unzipByNth (chars: char seq) (n: int) =
+let private unzipByNth (n: int) (chars: char seq) =
     chars
     |> Seq.indexed
     |> Seq.groupBy (fun (i, _) -> i % n)
     |> Seq.map (fun (_, s) -> s |> Seq.map snd)
 
-let rec private findShortestRepetition (barcode: char seq) n =
+let rec private findShortestRepetition n (barcode: char seq) =
     let unzipped =
         match n with
             | 1 -> seq { barcode }
-            | _ -> unzipByNth barcode n
+            | _ -> barcode |> unzipByNth n
     let shortest =
         unzipped
         |> Seq.forall (fun x -> x |> Seq.where (fun y -> y <> '?') |> Seq.distinct |> Seq.length <= 1)
     if shortest then n
-    else findShortestRepetition barcode (n + 1)
+    else barcode |> findShortestRepetition (n + 1)
 
 let private solvePart1 input =
     input
-    |> Seq.sumBy (fun x -> findShortestRepetition x 1)
+    |> Seq.sumBy (fun x -> x |> findShortestRepetition 1)
 
-let private solvePart2 input =
-    0
+let private solvePart2 (input: char seq seq) =
+    input
+    |> Seq.concat
+    |> findShortestRepetition 1
 
 let main = 
     let strFileName, strParse, strPart1, strPart2 = getStrings 4
