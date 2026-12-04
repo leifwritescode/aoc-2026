@@ -43,6 +43,7 @@ let choose day =
     | 1 -> aoc_2026_day1.main
     | 2 -> aoc_2026_day2.main
     | 3 -> aoc_2026_day3.main
+    | 4 -> aoc_2026_day4.main
     | n when n > 0 && n <= 12 -> sing day
     | _  -> printfn "<integer> must be between 1 and 12 inclusive"
 
