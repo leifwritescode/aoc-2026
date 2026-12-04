@@ -27,6 +27,7 @@ let private isSubsectionValid (subsection: char seq) =
     | 2 -> distinct.Contains('?')
     | _ -> false
 
+[<TailCall>]
 let rec private findShortestRepetition n (barcode: char seq) =
     let shortest = barcode |> periods n |> Seq.forall isSubsectionValid
     if shortest then n
@@ -44,7 +45,6 @@ let private solvePart2 (input: char seq seq) =
 let main = 
     let strFileName, strParse, strPart1, strPart2 = getStrings 4
     let input = withStopwatch strParse parseInput strFileName
-    printfn $"{input |> Seq.concat |> Seq.length}"
     let partOneAns = withStopwatch strPart1 solvePart1 input
     printResult strPart1 partOneAns
     let partTwoAns = withStopwatch strPart2 solvePart2 input
