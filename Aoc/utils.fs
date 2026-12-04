@@ -25,3 +25,10 @@ type Point2D<'T>(x: 'T, y: 'T) =
     override _.ToString() = $"({x}, {y})"
 
 type IntPoint2D = Point2D<int>
+
+let gasGasGas part1 part2 parse day =
+    let titlePart1 = $"Day {day}, Part 1"
+    let titlePart2 = $"Day {day}, Part 2"
+    let input = $"Data/input.day{day}.txt" |> parse
+    input |> withStopwatch titlePart1 part1 |> printResult titlePart1
+    input |> withStopwatch titlePart2 part2 |> printResult titlePart2
