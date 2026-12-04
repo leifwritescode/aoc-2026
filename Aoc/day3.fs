@@ -23,10 +23,6 @@ let private testSquare (grid: HashSet<IntPoint2D>) (p1: IntPoint2D) (p2: IntPoin
     let p4 = IntPoint2D(p3.X + dx, p3.Y + dy)
     grid.Contains p3 && grid.Contains p4
 
-let private selectCandidateP2s (grid: HashSet<IntPoint2D>) (p1: IntPoint2D) filter =
-    grid
-    |> Seq.where (filter p1)
-
 let private filterPart1 (p1: IntPoint2D) (p2: IntPoint2D) =
     (p1.X < p2.X) && (p1.Y = p2.Y)
 
