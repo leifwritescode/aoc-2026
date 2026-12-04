@@ -16,7 +16,7 @@ let private unzipByNth (n: int) (chars: char seq) =
     |> Seq.map (fun (_, s) -> s |> Seq.map snd)
 
 // oops all ?s -> true
-// length = 1 -> true (this is functionally the same as oops all ?s, as that would result in a 1 length of 1 as well)
+// length = 1 -> true (this is functionally the same as oops all ?s, as that would result in a length of 1 as well)
 // length = 2 and one character is a question mark -> true
 // else false
 let private isSubsectionValid (subsection: char seq) =
@@ -34,7 +34,7 @@ let rec private findShortestRepetition n (barcode: char seq) =
 
 let private solvePart1 input =
     input
-    |> Seq.sumBy (fun x -> x |> findShortestRepetition 1)
+    |> Seq.sumBy (findShortestRepetition 1)
 
 let private solvePart2 (input: char seq seq) =
     input
@@ -44,6 +44,7 @@ let private solvePart2 (input: char seq seq) =
 let main = 
     let strFileName, strParse, strPart1, strPart2 = getStrings 4
     let input = withStopwatch strParse parseInput strFileName
+    printfn $"{input |> Seq.concat |> Seq.length}"
     let partOneAns = withStopwatch strPart1 solvePart1 input
     printResult strPart1 partOneAns
     let partTwoAns = withStopwatch strPart2 solvePart2 input
