@@ -15,21 +15,20 @@ let private unzipByNth (n: int) (chars: char seq) =
     |> Seq.groupBy (fun (i, _) -> i % n)
     |> Seq.map (fun (_, s) -> s |> Seq.map snd)
 
-// a group may be something like ??rgb or ??? or ?r?
-// ??? is always true, as it can be anything
-// ??r would be true, as it has the one character
-// ??rgb would be false, as it has 3 and is therefore not an isolated section of the barcode
-// we also can't guarantee that form, for example ???rrr would be truthy, but it has 3 characters so we want distinct
-// the filter -> distinct -> length <= 1 captures this, but is clearly heavy.
-// sorting would be heavier
+// oops all ?s -> true
+// length = 1 -> true (this is functionally the same as oops all ?s, as that would result in a 1 length of 1 as well)
+// length = 2 and one character is a question mark -> true
+// else false
+let private isSubsectionValid (subsection: char seq) =
+    let distinct = subsection |> Seq.distinct
+    let length = distinct |> Seq.length
+    match length with
+    | 1 -> true
+    | 2 -> distinct.Contains('?')
+    | _ -> false
+
 let rec private findShortestRepetition n (barcode: char seq) =
-    let unzipped =
-        match n with
-            | 1 -> seq { barcode }
-            | _ -> barcode |> unzipByNth n
-    let shortest =
-        unzipped
-        |> Seq.forall (fun x -> x |> Seq.where (fun y -> y <> '?') |> Seq.distinct |> Seq.length <= 1)
+    let shortest = barcode |> unzipByNth n |> Seq.forall isSubsectionValid
     if shortest then n
     else barcode |> findShortestRepetition (n + 1)
 
