@@ -6,11 +6,11 @@ let withStopwatch label f args =
     let sw = Stopwatch.StartNew()
     let result = f args
     sw.Stop()
-    printfn $"[{label}] elapsed: {sw.ElapsedMilliseconds}ms"
+    printfn $"\u001b[34m[{label}] elapsed: {sw.ElapsedMilliseconds}ms\u001b[0m"
     result
 
 let printResult label result =
-    printfn $"\u001b[1;31m[{label}]\u001b[0m \u001b[1;32m%i{result}\u001b[0m"
+    printfn $"\u001b[1;91m[{label}]\u001b[0m \u001b[1;92m%i{result}\u001b[0m"
 
 let getStrings dayNum =
     ($"Data/input.day{dayNum}.txt",
