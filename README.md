@@ -4,6 +4,8 @@ This year, I'm going to be solving the puzzles with F#.
 
 The answers given are specific to my inputs, and listed for posterity. The inputs themselves are not provided.
 
+Performance figures given are the average of 10 runs on an Apple Silicon M3 Max.
+
 ## Usage
 
 To run the project, execute `dotnet run <integer>` from the `Aoc` subdirectory, where `<integer>` is a whole number between 1 and 12 inclusive.
@@ -73,21 +75,27 @@ For part 2, as part 1 except we constrain candidates of `p2` such that  `p1_x < 
 | --- | --- | --- |
 | 12ms | 183ms | 510ms |
 
-## Day 4: ???
+## Day 4: Perilous Pier
 
-???
+The input is a list of partial barcodes. Conveniently, the scheme the elves use to generate them results in k-periodic strings. To reconstruct the barcodes, we therefore need only find the size of the period `k` (our task).
+
+Given a minimum `k` of `1`, for increasing values of `k` transpose the barcode in intervals of `k` and determine if the resulting sequences are valid. Recurse until a value of `k` where all such sequences are valid.
+
+For part 1, find `k` for each barcode and sum.
+
+For part 2, concatenate all barcodes together and find `k` for the resulting ~~mega-barcode~~ string.
 
 ### Answers
 
 | Part 1 | Part 2 |
 | --- | --- |
-| ??? | ??? |
+| 7936 | 1532 |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| ??? | ??? | ??? |
+| 1ms | 17ms | 1087ms |
 
 ## Day 5: ???
 
