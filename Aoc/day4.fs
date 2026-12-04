@@ -9,7 +9,7 @@ let private parseInput fileName =
     |> Seq.map _.Trim()
     |> Seq.map seq<char>
 
-let private unzipByNth (n: int) (chars: char seq) =
+let private periods (n: int) (chars: char seq) =
     chars
     |> Seq.indexed
     |> Seq.groupBy (fun (i, _) -> i % n)
@@ -28,7 +28,7 @@ let private isSubsectionValid (subsection: char seq) =
     | _ -> false
 
 let rec private findShortestRepetition n (barcode: char seq) =
-    let shortest = barcode |> unzipByNth n |> Seq.forall isSubsectionValid
+    let shortest = barcode |> periods n |> Seq.forall isSubsectionValid
     if shortest then n
     else barcode |> findShortestRepetition (n + 1)
 
