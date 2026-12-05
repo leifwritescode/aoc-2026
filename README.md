@@ -111,7 +111,7 @@ For part 2, concatenate all barcodes together and find `k` for the resulting ~~m
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| 2ms | 4ms | ??? |
+| 2ms | 4ms | 57ms |
 
 ## Day 6: ???
 
