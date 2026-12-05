@@ -54,10 +54,6 @@ and private findStates k buttons state frontier =
     if frontier.IsEmpty || k = 0 then state
     else findStates2 k buttons state frontier
 
-let private stepOnTheGas k input =
-    findStates k input set[0] set[0]
-    |> Seq.sum
-
 let private part1 input =
     findStates 3 input set[0] set[0]
     |> Seq.sum
