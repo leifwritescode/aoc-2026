@@ -43,7 +43,7 @@ let private pushTheButton a button =
 let private mutateState buttons state =
     buttons |> Seq.map (pushTheButton state)
 
-let rec private findStates2 (k: int) (buttons: Button seq) (state: int Set) (frontier: int Set)=
+let rec private findStates2 (k: int) (buttons: Button seq) (state: int Set) (frontier: int Set) =
     let reachable = frontier |> Seq.collect (mutateState buttons) |> set
     if reachable = frontier then state else
     let frontier = state |> Set.difference reachable
