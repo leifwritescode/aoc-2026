@@ -84,8 +84,20 @@ let private part1 (input: Button seq) =
 // if we iterated from 1..k (where k is number of buttons) and then inside that loop iterate from 0..9999
 // we could maintain a set of values that have already been discovered (within the finite bound)
 // and then for each value of k test each value of n to see if a button produces it, maintaining a set of values produced
-// tracking whether we produce a new value doesn't necessarily tell us anything since it could be that no button press
-// changes the outcome but the next in sequence might do
-let private part2 (input: Button seq) = 0
+// we can also track whether any button press altered the accumulator, as if no button does then no subsequent press will either
+let private part2 (input: Button seq) =
+    let mutable reached = seq { 0 } |> set
+    let mutable frontier = seq { 0 } |> set
+    while frontier |> Seq.length > 0 do
+        let reachable =
+            seq {
+                for acc in frontier do
+                    for b in input do
+                        pushTheButton b acc
+            }
+            |> set
+        frontier <- reached |> Set.difference reachable
+        reached <- reachable |> Set.union reached
+    reached |> Seq.sum
 
 let main = 5 |> gasGasGas part1 part2 parse
