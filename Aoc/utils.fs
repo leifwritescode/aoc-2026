@@ -22,10 +22,14 @@ let gasGasGas part1 part2 parse day =
     let titlePart1 = $"Day {day}, Part 1"
     let titlePart2 = $"Day {day}, Part 2"
     let input = parse |> getInput day
-    (fun () -> input |> part1)
+    (fun () ->
+    input
+    |> part1)
     |> benched titlePart1
     |> result titlePart1
-    (fun () -> input |> part2)
+    (fun () ->
+    input
+    |> part2)
     |> benched titlePart2
     |> result titlePart2
 
