@@ -3,6 +3,7 @@ module aoc_2026_day3
 open System.IO
 open System.Collections.Generic
 open aoc_utils
+open aoc_types
 
 let private scanLine line y =
     line
@@ -44,10 +45,4 @@ let private solvePart2 (input: HashSet<IntPoint2D>) =
     //|> Seq.map (fun x -> x, selectCandidateP2s input x filterPart2)
     //|> Seq.sumBy (fun (p1, p2s) -> countSquares input p1 p2s)
 
-let main = 
-    let strFileName, strParse, strPart1, strPart2 = getStrings 3
-    let input = withStopwatch strParse parseInput strFileName
-    let partOneAns = withStopwatch strPart1 solvePart1 input
-    printResult strPart1 partOneAns
-    let partTwoAns = withStopwatch strPart2 solvePart2 input
-    printResult strPart2 partTwoAns
+let main = 3 |> gasGasGas solvePart1 solvePart2 parseInput

@@ -3,14 +3,7 @@ module aoc_2026_day5
 open System
 open System.IO
 open aoc_utils
-
-type private Button =
-    | SetOrAdd of b : int
-    | Multiply of b : int
-    | Divide of b : int
-    | Replace of b : string * c : string
-    | Octal
-    | Backspace
+open aoc_types
 
 let private parse fileName =
     File.ReadLines fileName

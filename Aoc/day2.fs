@@ -48,10 +48,4 @@ let private solvePart2 (input: char seq) =
     |> Seq.sortWith comparator
     |> fold
 
-let main = 
-    let strFileName, strParse, strPart1, strPart2 = getStrings 2
-    let input = withStopwatch strParse parseInput strFileName
-    let partOneAns = withStopwatch strPart1 solvePart1 input
-    printResult strPart1 partOneAns
-    let partTwoAns = withStopwatch strPart2 solvePart2 input
-    printResult strPart2 partTwoAns
+let main = 2 |> gasGasGas solvePart1 solvePart2 parseInput
