@@ -43,14 +43,14 @@ let private pushTheButton a button =
 let private mutateState buttons state =
     buttons |> Seq.map (pushTheButton state)
 
-let rec private findStates2 (k: int) (buttons: Button seq) (state: int Set) (frontier: int Set) =
+let rec private findStates2 k buttons state frontier =
     let reachable = frontier |> Seq.collect (mutateState buttons) |> set
     if reachable = frontier then state else
     let frontier = state |> Set.difference reachable
     let state = state |> Set.union reachable
     frontier |> findStates (k - 1) buttons state
 
-and private findStates (k: int) (buttons: Button seq) (state: int Set) (frontier: int Set) =
+and private findStates k buttons state frontier =
     if frontier.IsEmpty || k = 0 then state
     else findStates2 k buttons state frontier
 
@@ -58,11 +58,11 @@ let private stepOnTheGas k input =
     findStates k input set[0] set[0]
     |> Seq.sum
 
-let private part1 (input: Button seq) =
+let private part1 input =
     findStates 3 input set[0] set[0]
     |> Seq.sum
 
-let private part2 (input: Button seq) =
+let private part2 input =
     findStates 10000 input set[0] set[0]
     |> Seq.sum
 
