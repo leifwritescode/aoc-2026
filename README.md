@@ -99,19 +99,21 @@ For part 2, concatenate all barcodes together and find `k` for the resulting ~~m
 
 ## Day 5: Rhythmic Factory
 
-???
+The input is a list of buttons on a _fancy microwave_. When pressed, each button alters the number displayed on the screen—for example by dividing it, multiplying it, or converting it to octal. For part 1, our goal is to determine the sum of all values that could be displayed by a sequence of up to 3 button presses. For part 2, our goal is as part 1 except we consider an unbounded sequence of presses.
+
+_Fancy microwaves_ are only able to display up to 4 digits. As a result, we know that there are at most 10000 values that can be displayed (0 through 9999). Given an initial set `S = {0}`, determine the set of _novel_ states `T` reachable by pressing all buttons for each state `s ∈ S`. Recurse on `T` for up to `k` iterations until no new states emerge, then return the union of all discovered sets.
 
 ### Answers
 
 | Part 1 | Part 2 |
 | --- | --- |
-| 27797 | ??? |
+| 27797 | 37974037 |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| 2ms | 4ms | 57ms |
+| 2ms | 6ms | 57ms |
 
 ## Day 6: ???
 
