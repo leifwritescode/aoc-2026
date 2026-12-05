@@ -97,7 +97,7 @@ For part 2, concatenate all barcodes together and find `k` for the resulting ~~m
 | --- | --- | --- |
 | 1ms | 10ms | 9ms |
 
-## Day 5: ???
+## Day 5: Rhythmic Factory
 
 ???
 
@@ -105,13 +105,13 @@ For part 2, concatenate all barcodes together and find `k` for the resulting ~~m
 
 | Part 1 | Part 2 |
 | --- | --- |
-| ??? | ??? |
+| 27797 | ??? |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| ??? | ??? | ??? |
+| 2ms | 4ms | ??? |
 
 ## Day 6: ???
 
