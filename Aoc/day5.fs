@@ -45,7 +45,6 @@ let private pushAllTheButtons (buttons: Button seq) =
     buttons
     |> Seq.fold (fun acc b -> acc |> pushTheButton b) 0
 
-[<TailCall>]
 let private permutations (buttons: Button seq) =
     seq {
         for a in buttons do
@@ -63,6 +62,30 @@ let private part1 (input: Button seq) =
     |> set
     |> Seq.sum
 
+// for part 2, we're asking how many numbers we can reach if we use all of the buttons
+// that's sum (r=1..k) = n^r possible permutations
+// or, in human terms, 574304985 permutations
+// or, in words, five hundred and seventy-four million three hundred and four thousand nine hundred and eighty-five
+// actually doing those calculations is cheap, no big deal
+// generating them, however, is very expensive
+// so it's time for dynamic programming
+// we understand intuitively that, given we start at zero
+// - for a given sequence of buttons a given subsequence starting at the first will always result in the same value
+// e.g, for the sequence [6] [bksp] [*8] ...
+// - we know that 0 -> Set 6 -> Backspace -> Multiply 8 = 0 -> 6 -> 0 -> 0 = 0
+// therefore we know that for a sequence such as [6] [bksp] [*8] [9]
+// - we already know the answer to [6] [bksp] [*8]
+// - therefore we only need to compute 0 -> [9] = 0 -> 9 = 9
+// the question is how do we chunk this to afford the most improvement...
+// if we only map from a known start to a known end, that's not very useful
+// we could think about it in terms of state transitions, e.g. given a what does [6] [bksp] [*8] produce?
+// we also know that there at most 10000 possible final values (0..9999)
+// - we would only need to determine which of those is reachable, we don't care how, merely that it is
+// if we iterated from 1..k (where k is number of buttons) and then inside that loop iterate from 0..9999
+// we could maintain a set of values that have already been discovered (within the finite bound)
+// and then for each value of k test each value of n to see if a button produces it, maintaining a set of values produced
+// tracking whether we produce a new value doesn't necessarily tell us anything since it could be that no button press
+// changes the outcome but the next in sequence might do
 let private part2 (input: Button seq) = 0
 
 let main = 5 |> gasGasGas part1 part2 parse
