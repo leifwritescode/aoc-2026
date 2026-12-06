@@ -115,21 +115,25 @@ _Fancy microwaves_ are only able to display up to 4 digits. As a result, we know
 | --- | --- | --- |
 | 2ms | 6ms | 57ms |
 
-## Day 6: ???
+## Day 6: Obscure Airfield
 
-???
+Our input is a grid of lights represented as a directed cyclic graph, where vertices are the light number. As an optimisation, we first normalise the graph into its undirected representation.
+
+For part 1, we must find the light at the centre of the grid. Run breadth-first search on each vertex to determine the longest shortest-path to any other vertex (the "eccentricity"). The solution is the light with the lowest eccentricity.
+
+For part 2, we are given the coordinates of the first three lights and tasked with finding the coordinates of light #2026. As the graph is cyclic and complete, the graph-distance between two vertices is also the Manhattan distance between their coordinates. We also know that the width and height of the grid are the square root of the number of lights. Find the lights of degree 2, determine the set of potential coordinates for each by trilaterating with the first three lights, then determine which four candidates are correct based on their distance from one another (for a given light in the set, two others will have the distance `width - 1` and the third will have distance `(width - 1) * 2`). Finally, determine the Manhattan distance between light #2026 and the four corners, and combine those distances with the coordinates to find the coordinates of light #2026 and our solution.
 
 ### Answers
 
 | Part 1 | Part 2 |
 | --- | --- |
-| ??? | ??? |
+| 1487 | (42, 55) |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| ??? | ??? | ??? |
+| 18ms | 6s | 123ms |
 
 ## Day 7: ???
 
