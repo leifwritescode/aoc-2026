@@ -38,13 +38,14 @@ let sing day =
         | first :: rest -> $"""{String.concat ", " (Seq.rev rest)}, and {first}"""
     printfn $"On the {nth} day of Christmas, my true love gave to me, {concatenated}."
 
-let choose day =
+let stepOnTheGas day =
     match day with
     | 1 -> aoc_2026_day1.main
     | 2 -> aoc_2026_day2.main
     | 3 -> aoc_2026_day3.main
     | 4 -> aoc_2026_day4.main
     | 5 -> aoc_2026_day5.main
+    | 6 -> aoc_2026_day6.main
     | n when n > 0 && n <= 12 -> sing day
     | _  -> printfn "<integer> must be between 1 and 12 inclusive"
 
@@ -52,7 +53,7 @@ let choose day =
 let main argv =
     match argv with
     | [| day |] ->
-        int day |> choose
+        int day |> stepOnTheGas
         0
     | _ ->
         printfn "Usage: dotnet run <integer>"
