@@ -27,6 +27,6 @@ type Button =
     | Backspace
 
 type MapInstr =
-    | At of a : string * x : int * y : int // e.g. A is at 123,123
-    | Between of a : string * b : string * c : string // e.g. A is between B and C
-    | From of a : string * x : int * y : int * b : string // e.g. A is 123,123 from B
+    | At of x : int * y : int // e.g. A is at 123,123
+    | Between of b : string * c : string // e.g. A is between B and C
+    | From of x : int * y : int * b : string // e.g. A is 123,123 from B

@@ -18,16 +18,32 @@ let (|IsAt|_|) = function
 
 let parseLine line =
     match line with
-    | IsBetween(a, b, c) -> Between(a, b, c)
-    | IsFrom(a, x, y, b) -> From(a, x, y, b)
-    | IsAt(a, x, y) -> At(a, x, y)
+    | IsBetween(a, b, c) -> a, Between(b, c)
+    | IsFrom(a, x, y, b) -> a, From(x, y, b)
+    | IsAt(a, x, y) -> a, At(x, y)
 
 let private parseInput (fileName: string) =
     File.ReadAllLines(fileName)
     |> Seq.map _.Trim()
     |> Seq.map parseLine
+    |> Map
 
-let private solvePart1 input = 0
-let private solvePart2 input = 0
+let rec isWhereExactly (instructions: Map<string, MapInstr>) findMe =
+    let instruction = instructions[findMe]
+    match instruction with
+    | At (x = x; y = y) -> IntPoint2D(x, y)
+    | Between(b = b; c = c) ->
+        let coordsB, coordsC = b |> isWhereExactly instructions, c |> isWhereExactly instructions
+        (coordsB + coordsC) / 2
+    | From(x = x; y = y; b = b) ->
+        let coordsB = b |> isWhereExactly instructions
+        coordsB + IntPoint2D(x, y)
 
-let main = 1 |> gasGasGas solvePart1 solvePart2 parseInput
+let private solvePart1 input =
+    "SHOVEL"
+    |> isWhereExactly input
+
+let private solvePart2 input =
+    IntPoint2D(0,0)
+
+let main = 7 |> gasGasGas solvePart1 solvePart2 parseInput
