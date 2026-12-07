@@ -1,6 +1,7 @@
 module aoc_utils
 
 open System.Diagnostics
+open System.Text.RegularExpressions
 
 let private benched label f =
     let start = Stopwatch.GetTimestamp()
@@ -35,3 +36,9 @@ let gasGasGas part1 part2 parse day =
 
 let intermediate value =
     printfn $"\u001b[0;33m{value}\u001b[0m"
+
+// partial active pattern for extracting values from a line given a regex
+let (|RegexMatch|_|) pattern line =
+    let m = Regex.Match(line, pattern)
+    if m.Success then Some [ for g in m.Groups -> g.Value ]
+    else None
