@@ -8,15 +8,12 @@ type Point2D<'T when 'T :> INumber<'T>>(x: 'T, y: 'T) =
     member _.Y = y
     override _.ToString() = $"({x}, {y})"
     static member (+) (a: Point2D<'T>, b: Point2D<'T>) = Point2D<'T>(a.X + b.X, a.Y + b.Y)
-    static member (+) (a: Point2D<'T>, b: 'T) = Point2D<'T>(a.X + b, a.Y + b)
     static member (-) (a: Point2D<'T>, b: Point2D<'T>) = Point2D<'T>(a.X - b.X, a.Y - b.Y)
-    static member (-) (a: Point2D<'T>, b: 'T) = Point2D<'T>(a.X - b, a.Y - b)
-    static member (/) (a: Point2D<'T>, b: Point2D<'T>) = Point2D<'T>(a.X / b.X, a.Y / b.Y)
     static member (/) (a: Point2D<'T>, b: 'T) = Point2D<'T>(a.X / b, a.Y / b)
-    static member (*) (a: Point2D<'T>, b: Point2D<'T>) = Point2D<'T>(a.X * b.X, a.Y * b.Y)
-    static member (*) (a: Point2D<'T>, b: 'T) = Point2D<'T>(a.X * b, a.Y * b)
+    static member (*) (b: 'T, a: Point2D<'T>) = Point2D<'T>(a.X * b, a.Y * b)
 
 type IntPoint2D = Point2D<int>
+type DblPoint2D = Point2D<float>
 
 type Button =
     | SetOrAdd of b : int
@@ -27,6 +24,6 @@ type Button =
     | Backspace
 
 type MapInstr =
-    | At of x : int * y : int // e.g. A is at 123,123
-    | Between of b : string * c : string // e.g. A is between B and C
-    | From of x : int * y : int * b : string // e.g. A is 123,123 from B
+    | At of a : string * b : DblPoint2D  // e.g. A is at B(123,123)
+    | Between of a : string * b : string * c : string // e.g. A is between B and C
+    | From of a : string * b : DblPoint2D * c : string // e.g. A is B(123,123) from C
