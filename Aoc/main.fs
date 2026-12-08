@@ -46,6 +46,7 @@ let stepOnTheGas day =
     | 4 -> aoc_2026_day4.main
     | 5 -> aoc_2026_day5.main
     | 6 -> aoc_2026_day6.main
+    | 8 -> aoc_2026_day8.main
     | n when n > 0 && n <= 12 -> sing day
     | _  -> printfn "<integer> must be between 1 and 12 inclusive"
 

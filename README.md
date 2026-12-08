@@ -24,7 +24,7 @@ The input is a list of integers, one per line. Read all lines, map to integers, 
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| 1ms | 6ms | <0ms |
+| 1ms | 6ms | <1ms |
 
 ## Day 2: Fulminating Farmland
 
@@ -151,21 +151,25 @@ For part 2, we are given the coordinates of the first three lights and tasked wi
 | --- | --- | --- |
 | ??? | ??? | ??? |
 
-## Day 8: ???
+## Day 8: Word Pass
 
-???
+The input is a seed value, an offset at which a password appears, and the length of that password. Our task is to find the password by extending the seed to a sufficient length according to the rules given. The rules describe an arithmetic series. Therefore, to find character `c` at a given position `p` where `p > seed_length`, we can work backwards to find the source position. We do this for each character starting at `offset` for `length` and reconstruct a string.
+
+For part 1, return the password at the given position.
+
+For part 2, return the password at the given position offset by `100000000000000`.
 
 ### Answers
 
 | Part 1 | Part 2 |
 | --- | --- |
-| ??? | ??? |
+| hrjmnmnfhrjdsnfm | dsnfjrhjdsnfhrmj |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| ??? | ??? | ??? |
+| <1ms |  <1ms| <1ms |
 
 ## Day 9: ???
 
