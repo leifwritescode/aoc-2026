@@ -135,21 +135,25 @@ For part 2, we are given the coordinates of the first three lights and tasked wi
 | --- | --- | --- |
 | 18ms | 6s | 123ms |
 
-## Day 7: ???
+## Day 7: Lava Flows
 
-???
+The input is a list of clues as to the locations of various points on a map. For part 1, we must find the point marked `SHOVEL`, and for part 2 we must find the point marked `X`.
+
+Interpret the list as a system of equations and solve simultaneously.
+
+Part 2 requires understanding university-level mathematical concepts that regrettably weren't covered during my CS degree. I didn't particularly fancy sitting down to study singular value decomposition and psuedoinverses. Whilst I do understand how to solve up to 3x3 simultaneous equations, I don't understand how to do it for the NxM general case. My broad policy is that I use my own home-grown grey matter for anything requiring thinking before I consider turning to AI. However, on this occasion, I did eventually use `Gemini 4 Hydrogen` to get a cursory understanding of how this would be put together so I could use MathNet to reach the solution. If it's any consolation, it was incredibly unsatisfying.
 
 ### Answers
 
 | Part 1 | Part 2 |
 | --- | --- |
-| ??? | ??? |
+| (14477,11722) | (15654,19830) |
 
 ### Performance
 
 | Parse | Part 1 | Part 2 |
 | --- | --- | --- |
-| ??? | ??? | ??? |
+| 2ms | 2s | 2s |
 
 ## Day 8: Word Pass
 
